@@ -19,13 +19,14 @@ LGUI    LAlt   LCtrl                       Space                       RCtrl  LA
 Layer 1: _FN (Hold Knob)
 ------------------------
 CW_SHFT toggles double-tap Shift Caps Word (off by default on boot).
+MAC_UK auto-enables on macOS via OS_DETECTION so UK PC keycaps work under macOS "British".
 RGB modes (RM_NEXT, Shift for prev): white_reactive (default) -> solid_off -> SOLID_COLOR -> SOLID_REACTIVE_SIMPLE
 
 QK_BOOT ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    EE_CLR       ___
 ___     ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    RM_NEXT      RM_HUEU
 ___     ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___          RM_HUED
 CW_SHFT ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___          RM_SATU
-___     ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    RM_VALU      RM_SATD
+___     ___    ___    ___    ___    ___    ___    ___    MAC_UK ___    ___    ___    ___    RM_VALU      RM_SATD
 ___     ___    ___                         ___                         ___    ___    ___    RM_SPDD RM_VALD RM_SPDU
 
 

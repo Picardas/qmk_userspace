@@ -23,6 +23,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define PRODUCT_ID 0x0250
 
 #define PERMISSIVE_HOLD
+#define OS_DETECTION_KEYBOARD_RESET
 
 // Default to n-key rollover on fresh EEPROM
 #define NKRO_DEFAULT_ON true

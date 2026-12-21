@@ -26,6 +26,7 @@ enum custom_layers {
 
 enum custom_keycodes {
     CW_SHFT = SAFE_RANGE,
+    MAC_UK,
 };
 
 // Shiftx2 Caps Word toggle (off by default; FN + Caps)
@@ -33,6 +34,32 @@ static bool shift_caps_word_enabled = false;
 
 bool caps_word_shift_enabled(void) {
     return shift_caps_word_enabled;
+}
+
+// Auto-enabled on macOS so UK PC keycaps work under macOS "British" (override via FN + M)
+static bool     macos_uk_remap   = false;
+static uint16_t mac_uk_active[5] = {KC_NO};
+
+bool process_detected_host_os_user(os_variant_t detected_os) {
+    macos_uk_remap = (detected_os == OS_MACOS || detected_os == OS_IOS);
+    return true;
+}
+
+static bool handle_mac_uk_key(uint8_t slot, uint16_t replacement, keyrecord_t *record) {
+    if (record->event.pressed) {
+        if (replacement == KC_NO) {
+            return true;
+        }
+        mac_uk_active[slot] = replacement;
+        register_code16(replacement);
+        return false;
+    }
+    if (mac_uk_active[slot] != KC_NO) {
+        unregister_code16(mac_uk_active[slot]);
+        mac_uk_active[slot] = KC_NO;
+        return false;
+    }
+    return true;
 }
 
 // clang-format off
@@ -51,7 +78,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
           _______,          _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, RM_NEXT,          RM_HUEU,
           _______,          _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,                   RM_HUED,
           CW_SHFT,          _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,          RM_SATU,
-          _______,          _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,          _______, RM_VALU, RM_SATD,
+          _______,          _______, _______, _______, _______, _______, _______, _______, MAC_UK,  _______, _______, _______,          _______, RM_VALU, RM_SATD,
           _______,          _______, _______,                            _______,                            _______, _______, _______, RM_SPDD, RM_VALD, RM_SPDU
     ),
 
@@ -109,6 +136,47 @@ bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
                 }
             }
             return false;
+        case MAC_UK:
+            if (record->event.pressed) {
+                macos_uk_remap = !macos_uk_remap;
+            }
+            return false;
+        case KC_NUBS: // \ / | -> KC_BSLS on Apple ISO British
+            return handle_mac_uk_key(0, macos_uk_remap ? KC_BSLS : KC_NO, record);
+        case KC_2: { // Shift+2 -> " (Shift+')
+            uint8_t mods       = get_mods();
+            bool    shift_only = (mods & MOD_MASK_SHIFT) && !(mods & MOD_MASK_CAG);
+            return handle_mac_uk_key(1, (macos_uk_remap && shift_only) ? KC_QUOT : KC_NO, record);
+        }
+        case KC_QUOT: { // Shift+' -> @ (Shift+2)
+            uint8_t mods       = get_mods();
+            bool    shift_only = (mods & MOD_MASK_SHIFT) && !(mods & MOD_MASK_CAG);
+            return handle_mac_uk_key(2, (macos_uk_remap && shift_only) ? KC_2 : KC_NO, record);
+        }
+        case KC_NUHS: { // # -> ROpt+3 (tap to avoid ROpt bleed on rollover), Shift+# (~) -> Shift+KC_NUBS
+            uint8_t mods = get_mods();
+            if (macos_uk_remap && !(mods & MOD_MASK_CAG)) {
+                if (mods & MOD_MASK_SHIFT) {
+                    return handle_mac_uk_key(3, KC_NUBS, record);
+                }
+                if (record->event.pressed) {
+                    tap_code16(RALT(KC_3));
+                    return false;
+                }
+            }
+            return handle_mac_uk_key(3, KC_NO, record);
+        }
+        case KC_GRV: { // ` -> KC_NUBS (keeps Cmd+` working); Shift+` (¬) -> ROpt+L
+            uint8_t mods       = get_mods();
+            bool    shift_only = (mods & MOD_MASK_SHIFT) && !(mods & MOD_MASK_CAG);
+            if (record->event.pressed && macos_uk_remap && shift_only) {
+                del_mods(MOD_MASK_SHIFT);
+                tap_code16(RALT(KC_L));
+                set_mods(mods);
+                return false;
+            }
+            return handle_mac_uk_key(4, macos_uk_remap ? KC_NUBS : KC_NO, record);
+        }
         default:
             return true;
     }

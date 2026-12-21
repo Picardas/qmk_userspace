@@ -9,6 +9,7 @@ Personal [QMK external userspace](https://docs.qmk.fm/newbs_external_userspace) 
 - Hold rotary knob for `_FN` (tap mutes, twist adjusts volume).
 - Hold Caps Lock for native macOS `Fn` / Globe (`0xFF/0x03`, ignored on Windows); tap for Caps Lock.
 - Spoofs Apple Wired ISO (`0x05AC:0x0250`) via [patches/apple_fn.patch](patches/apple_fn.patch) with NKRO intact (tools matching Glorious's VID/PID won't detect it as a GMMK Pro, and macOS defaults `F1–F12` to media keys).
+- Auto-detects macOS (`OS_DETECTION`) to type UK PC legends under macOS `British` (Windows untouched; manual toggle on `FN + M`).
 - Double-tap Left or Right Shift for Caps Word (off by default; toggle with `FN + Caps`).
 - Flash `.bin` via QMK Toolbox (`FN + Esc` for bootloader; `FN + Del` to clear EEPROM).
 
