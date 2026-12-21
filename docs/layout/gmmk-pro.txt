@@ -1,0 +1,41 @@
+GMMK Pro Rev1 ISO — Picardas
+==============================
+
+Layer 0: _QWERTY (Base)
+-----------------------
+Knob twist: Vol- / Vol+  |  Knob press: Mute (tap) / _FN (hold)
+Caps Lock: KC_CAPS (tap) / macOS Globe 0x029D (hold; ignored on Windows)
+
+Esc     F1     F2     F3     F4     F5     F6     F7     F8     F9     F10    F11    F12    Del          Knob(MUTE/_FN)
+`       1      2      3      4      5      6      7      8      9      0      -      =      BackSpc      Home
+Tab     Q      W      E      R      T      Y      U      I      O      P      [      ]      Enter(ISO)   PgUp
+Caps*   A      S      D      F      G      H      J      K      L      ;      '      #      Enter(ISO)   PgDn
+LShift  \      Z      X      C      V      B      N      M      ,      .      /      RShift Up           End
+LGUI    LAlt   LCtrl                       Space                       RCtrl  LAlt   RGUI   Left  Down   Right
+
+* Caps = LT(0, KC_CAPS)
+
+
+Layer 1: _FN (Hold Knob)
+------------------------
+CW_SHFT toggles double-tap Shift Caps Word (off by default on boot).
+RGB modes (RM_NEXT, Shift for prev): white_reactive (default) -> solid_off -> SOLID_COLOR -> SOLID_REACTIVE_SIMPLE
+
+QK_BOOT ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    EE_CLR       ___
+___     ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    RM_NEXT      RM_HUEU
+___     ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___          RM_HUED
+CW_SHFT ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___          RM_SATU
+___     ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    ___    RM_VALU      RM_SATD
+___     ___    ___                         ___                         ___    ___    ___    RM_SPDD RM_VALD RM_SPDU
+
+
+LED Index Map (GMMK Pro Rev1 ISO)
+---------------------------------
+LED1(68)                                                                                                                                                      LED9(69)
+LED2(71)  ESC(0)   F1(6)    F2(12)   F3(18)   F4(23)   F5(28)   F6(34)   F7(39)   F8(44)   F9(50)   F10(56)  F11(61)  F12(66)  Del(70)           Rotary(Mute) LED10(72)
+LED3(74)  ~(1)     1(7)     2(13)    3(19)    4(24)    5(29)    6(35)    7(40)    8(45)    9(51)    0(57)    -(62)    =(79)    BackSpc(86)       Home(73)     LED11(75)
+LED4(77)  Tab(2)   Q(8)     W(14)    E(20)    R(25)    T(30)    Y(36)    U(41)    I(46)    O(52)    P(58)    [(63)    ](90)                      PgUp(76)     LED12(78)
+LED5(81)  Caps(3)  A(9)     S(15)    D(21)    F(26)    G(31)    H(37)    J(42)    K(47)    L(53)    ;(59)    "(64)    #(95)    Enter(97)         PgDn(87)     LED13(82)
+LED6(84)  Sh_L(4)  \(67)    Z(10)    X(16)    C(22)    V(27)    B(32)    N(38)    M(43)    ,(48)    .(54)    /(60)             Sh_R(91) Up(94)   End(83)      LED14(85)
+LED7(88)  Ct_L(5)  Win(11)  AltL(17)                           SPACE(33)                            AltR(49) FN(55)   Ct_R(65) Left(96) Down(98) Right(80)    LED15(89)
+LED8(92)                                                                                                                                                      LED16(93)
