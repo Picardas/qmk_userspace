@@ -91,8 +91,13 @@ bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case LT(0, KC_CAPS):
             if (record->tap.count == 0) {
-                // Hold: macOS Globe (0x029D, ignored on Windows); tap: KC_CAPS
-                host_consumer_send(record->event.pressed ? AC_NEXT_KEYBOARD_LAYOUT_SELECT : 0);
+                // Hold: Apple Fn (0xFF/0x03, ignored on Windows); tap: KC_CAPS
+                uint8_t fn_state = record->event.pressed ? 1 : 0;
+                keyboard_report->reserved = fn_state;
+#ifdef NKRO_ENABLE
+                nkro_report->reserved = fn_state;
+#endif
+                send_keyboard_report();
                 return false;
             }
             return true;

@@ -7,6 +7,8 @@ Personal [QMK external userspace](https://docs.qmk.fm/newbs_external_userspace) 
 ### GMMK Pro Rev1 ISO (`gmmk/pro/rev1/iso:picardas`)
 
 - Hold rotary knob for `_FN` (tap mutes, twist adjusts volume).
+- Hold Caps Lock for native macOS `Fn` / Globe (`0xFF/0x03`, ignored on Windows); tap for Caps Lock.
+- Spoofs Apple Wired ISO (`0x05AC:0x0250`) via [patches/apple_fn.patch](patches/apple_fn.patch) with NKRO intact (tools matching Glorious's VID/PID won't detect it as a GMMK Pro, and macOS defaults `F1–F12` to media keys).
 - Double-tap Left or Right Shift for Caps Word (off by default; toggle with `FN + Caps`).
 - Flash `.bin` via QMK Toolbox (`FN + Esc` for bootloader; `FN + Del` to clear EEPROM).
 
@@ -27,3 +29,7 @@ Personal [QMK external userspace](https://docs.qmk.fm/newbs_external_userspace) 
 - [QMK External Userspace Docs](https://docs.qmk.fm/newbs_external_userspace) — setup, adding targets (`qmk.json`), and local builds (`qmk userspace-compile`).
 - [Upstream `qmk/qmk_userspace` README](https://github.com/qmk/qmk_userspace#readme) — original template instructions (GitHub Actions, local builds, and submodules).
 - [QMK Newbs Guide](https://docs.qmk.fm/newbs) — installing QMK CLI and flashing firmware.
+
+## Credits
+
+- Apple `Fn` / Globe approach inspired by [fauxpark's QMK Apple Fn gist](https://gist.github.com/fauxpark/010dcf5d6377c3a71ac98ce37414c6c4) and [HVR88/qmk_bits](https://github.com/HVR88/qmk_bits).

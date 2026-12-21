@@ -1,0 +1,70 @@
+diff --git a/tmk_core/protocol/report.h b/tmk_core/protocol/report.h
+index ff2d3a4..859caf5 100644
+--- a/tmk_core/protocol/report.h
++++ b/tmk_core/protocol/report.h
+@@ -139,7 +139,11 @@ enum desktop_usages {
+ 
+ // clang-format on
+ 
+-#define NKRO_REPORT_BITS 30
++#ifdef APPLE_FN_ENABLE
++#    define NKRO_REPORT_BITS 29
++#else
++#    define NKRO_REPORT_BITS 30
++#endif
+ 
+ #ifdef KEYBOARD_SHARED_EP
+ #    define KEYBOARD_REPORT_SIZE 9
+@@ -185,6 +189,9 @@ typedef struct {
+ typedef struct {
+     uint8_t report_id;
+     uint8_t mods;
++#ifdef APPLE_FN_ENABLE
++    uint8_t reserved;
++#endif
+     uint8_t bits[NKRO_REPORT_BITS];
+ } PACKED report_nkro_t;
+ 
+diff --git a/tmk_core/protocol/usb_descriptor.c b/tmk_core/protocol/usb_descriptor.c
+index a8fd81b..cf3dc6d 100644
+--- a/tmk_core/protocol/usb_descriptor.c
++++ b/tmk_core/protocol/usb_descriptor.c
+@@ -86,10 +86,21 @@ const USB_Descriptor_HIDReport_Datatype_t PROGMEM KeyboardReport[] = {
+         HID_RI_REPORT_COUNT(8, 0x08),
+         HID_RI_REPORT_SIZE(8, 0x01),
+         HID_RI_INPUT(8, HID_IOF_DATA | HID_IOF_VARIABLE | HID_IOF_ABSOLUTE),
++#ifdef APPLE_FN_ENABLE
++        // Apple Fn (Apple Vendor Top Case, usage 0x03)
++        HID_RI_USAGE_PAGE(8, 0xFF),
++        HID_RI_USAGE(8, 0x03),
++        HID_RI_LOGICAL_MINIMUM(8, 0x00),
++        HID_RI_LOGICAL_MAXIMUM(8, 0x01),
++        HID_RI_REPORT_COUNT(8, 0x01),
++        HID_RI_REPORT_SIZE(8, 0x08),
++        HID_RI_INPUT(8, HID_IOF_DATA | HID_IOF_VARIABLE | HID_IOF_ABSOLUTE),
++#else
+         // Reserved (1 byte)
+         HID_RI_REPORT_COUNT(8, 0x01),
+         HID_RI_REPORT_SIZE(8, 0x08),
+         HID_RI_INPUT(8, HID_IOF_CONSTANT),
++#endif
+         // Keycodes (6 bytes)
+         HID_RI_USAGE_PAGE(8, 0x07),    // Keyboard/Keypad
+         HID_RI_USAGE_MINIMUM(8, 0x00),
+@@ -427,6 +438,16 @@ const USB_Descriptor_HIDReport_Datatype_t PROGMEM SharedReport[] = {
+         HID_RI_REPORT_COUNT(8, 0x08),
+         HID_RI_REPORT_SIZE(8, 0x01),
+         HID_RI_INPUT(8, HID_IOF_DATA | HID_IOF_VARIABLE | HID_IOF_ABSOLUTE),
++#ifdef APPLE_FN_ENABLE
++        // Apple Fn (Apple Vendor Top Case, usage 0x03)
++        HID_RI_USAGE_PAGE(8, 0xFF),
++        HID_RI_USAGE(8, 0x03),
++        HID_RI_LOGICAL_MINIMUM(8, 0x00),
++        HID_RI_LOGICAL_MAXIMUM(8, 0x01),
++        HID_RI_REPORT_COUNT(8, 0x01),
++        HID_RI_REPORT_SIZE(8, 0x08),
++        HID_RI_INPUT(8, HID_IOF_DATA | HID_IOF_VARIABLE | HID_IOF_ABSOLUTE),
++#endif
+         // Keycodes
+         HID_RI_USAGE_PAGE(8, 0x07),    // Keyboard/Keypad
+         HID_RI_USAGE_MINIMUM(8, 0x00),

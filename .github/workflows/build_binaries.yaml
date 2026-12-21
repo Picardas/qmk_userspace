@@ -12,6 +12,7 @@ jobs:
     with:
       qmk_repo: qmk/qmk_firmware
       qmk_ref: master
+      preparation_command: git -C qmk_firmware apply "$GITHUB_WORKSPACE/patches/apple_fn.patch"
 
   publish:
     name: 'QMK Userspace Publish'

@@ -16,6 +16,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #pragma once
 
+// Emulate Apple Wired ISO keyboard so macOS enables native Fn/Globe (0xFF/0x03)
+#undef VENDOR_ID
+#define VENDOR_ID  0x05AC
+#undef PRODUCT_ID
+#define PRODUCT_ID 0x0250
+
+#define PERMISSIVE_HOLD
+
 // Default to n-key rollover on fresh EEPROM
 #define NKRO_DEFAULT_ON true
 
